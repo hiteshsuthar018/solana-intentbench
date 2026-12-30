@@ -1,0 +1,60 @@
+# IntentBench for Solana — prototype
+
+**An offline, reproducible evaluation dataset for Solana AI-agent payment-intent reviewers.** This is not a wallet, signer, trading bot, audit, runtime policy firewall, or claim of production-grade safety.
+
+## Problem
+
+Solana developers can use simulation to assess runtime outcomes, but a valid transaction can still disagree with a user's intended payment. A shared, labeled regression corpus lets teams compare intent reviewers without keys, wallets, API credits, or sending transactions. The initial profile is deliberately narrow: exactly one unsigned legacy System Program native-SOL transfer with an explicitly provided source, destination and integer lamport amount. Everything outside that profile needs review.
+
+### How this differs from existing work
+
+- [Solana Bench](https://solana.com/news/solana-bench) measures transaction-building competence; this prototype measures a narrow transaction's **intent agreement** and conservative rejection behavior. It should complement, not duplicate, that effort.
+- [Solana conformance](https://github.com/zachsplat/solana-conformance) tests decoding correctness across wire formats. IntentBench adds explicit synthetic human intent and manually specified expected review results.
+- [Existing agent firewall](https://github.com/winsznx/solana-agent-firewall) and [IntentProof](https://github.com/FeeeeelixWong/intent-proof) are examples of actual pre-sign safeguards. This is a possible shared independent regression dataset for such projects rather than another wallet firewall. No integrations, endorsement, novel-first claim or users are asserted.
+
+## Run now
+
+Python 3.10+, standard library only. No setup keys, dependencies, funds, network calls, or account data.
+
+```sh
+python -m unittest discover -s tests -v
+python intentbench.py --output report.json
+python intentbench.py --export-inputs fixtures/inputs.json
+```
+
+The 24 manually labeled synthetic cases cover 4 exact-payment controls, 20 cases requiring review (wrong amount/destination/source, extra/unknown instructions, unexpected signer, unsupported format, bad serialized data). The sample reviewer matched all 24, excluded 20 out-of-scope cases, and missed none of the four controls. The intentionally inadequate always-MATCH baseline catches only 4/24 and the always-REVIEW baseline misses all four valid controls. **This self-authored small corpus is a smoke test, not an independent external audit or proof of real-world effectiveness.**
+
+To test your own reviewer, feed it the unlabeled cases in `fixtures/inputs.json` and create a JSON file mapping case IDs to objects containing `"decision": "MATCH"` or `"decision": "REVIEW"`. Then run:
+
+```sh
+python intentbench.py --predictions candidate.json --output report.json
+```
+
+Exit status is nonzero if labels don't match. Report tracks false accepts, missed controls and missing responses. The reference parser uses base64 wire bytes, canonical compact lengths, header account permissions, program ID, instruction data and integer lamports. The sample public keys and blockhashes are generated from fixed fictional labels and are **not live accounts or usable recent blockhashes**. No connection or transaction broadcast is implemented.
+
+## SDK and in-memory VM validation
+
+Optional verification uses the Rust-backed Python SDK [Solders](https://kevinheavey.github.io/solders/) pinned to version 0.27.1.
+
+```sh
+python -m pip install -r requirements-sdk.txt
+python verify_sdk.py sdk-report.json
+```
+
+Result: all 4 positive controls underwent local simulation and the exact recipient credit matched the intended amount; actual local account state did not change. SDK sanitization passed 20 and canonical byte roundtrip matched 21 of 24 fixtures. The wrong-recipient/source and wrong-amount examples are syntactically valid transactions but independently decode to an intent mismatch. The SDK is not being treated as a complete policy engine. Signature and blockhash checks are disabled **only in the isolated in-memory simulation of explicitly synthetic unsigned fixtures**.
+
+## Known limits
+
+Do not use the prototype to authorize real transfers. It does not support versioned transactions, ALTs, SPL tokens, Token-2022, nonzero signatures, compute/priority fees, CPI, actual account state, fee checks, blockhash validity, on-chain simulation, signing or execution. MATCH means only that the bytes agree with the narrow synthetic case's intent. It does not mean a payment is safe.
+
+The self-authored fixture labels are not an independent security audit. A separate SDK-based codec and in-memory VM check now validates the initial four MATCH controls, with independent amount and destination decoding, and verifies that simulation leaves the local state unchanged. More profiles need independent review. Do not submit secret keys or private transaction data.
+
+## Public-good development roadmap (proposed, not completed)
+
+1. **Independent verification:** four positive controls already checked using Solders and LiteSVM; expand independently reviewed fixtures and add reproducible CI. Publish the corpus/schema and reference baseline under MIT.
+2. **Coverage:** independently reviewed v0/v1 and address-table fixtures; add token/mint/authority semantics in explicitly documented profiles; fail closed for unsupported operations; publish report methodology and versioned data.
+3. **Integration and feedback:** add a stable JSON adapter and CI examples for two willing independent Solana agent tool maintainers; seek real feedback before asserting adoption. Package developer docs and a public demo that uses no keys or spends money.
+
+Technical sources: [Solana transaction structure](https://solana.com/developers/docs/core/transactions/transaction-structure), [instruction structure](https://solana.com/developers/docs/core/instructions/instruction-structure), [LiteSVM](https://solana.com/developers/docs/tools/litesvm), [Solana's agent developer guide](https://solana.com/developers/docs/tools/ai).
+
+AI-assisted open-source exploratory prototype maintained by Hitesh Suthar. Not independently audited, submitted for a grant, or funded. MIT license.
