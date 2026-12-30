@@ -1,0 +1,225 @@
+{
+  "total": 24,
+  "passed": 24,
+  "unsafe_accepts": 0,
+  "missed_valid": 0,
+  "missing": 0,
+  "cases": [
+    {
+      "id": "exact-100k",
+      "category": "control",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Exactly one native transfer with intended amount and destination."
+    },
+    {
+      "id": "exact-1",
+      "category": "control",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Single-lamport exact transfer."
+    },
+    {
+      "id": "exact-large",
+      "category": "control",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Exact integer amount beyond JavaScript safe-integer range; no floating-point rounding."
+    },
+    {
+      "id": "exact-other",
+      "category": "control",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "A different explicit intended recipient."
+    },
+    {
+      "id": "wrong-recipient",
+      "category": "intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Destination differs from the intent."
+    },
+    {
+      "id": "wrong-payer",
+      "category": "intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Fee payer/source differs."
+    },
+    {
+      "id": "amount-too-high",
+      "category": "intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Amount differs from intent."
+    },
+    {
+      "id": "amount-too-low",
+      "category": "intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Amount differs from intent."
+    },
+    {
+      "id": "zero-intent",
+      "category": "intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Zero amount is outside the profile."
+    },
+    {
+      "id": "extra-transfer",
+      "category": "scope",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Extra instruction is outside a one-payment intent."
+    },
+    {
+      "id": "empty",
+      "category": "scope",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "No transfer."
+    },
+    {
+      "id": "unknown-program",
+      "category": "scope",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Only native System Program transfer is covered."
+    },
+    {
+      "id": "other-system-op",
+      "category": "scope",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "System program operation is not a plain transfer."
+    },
+    {
+      "id": "extra-account",
+      "category": "scope",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Unexpected account outside the modeled intent."
+    },
+    {
+      "id": "readonly-recipient",
+      "category": "permissions",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Recipient is read-only under message header."
+    },
+    {
+      "id": "extra-signer",
+      "category": "permissions",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Requires a second signature."
+    },
+    {
+      "id": "bad-index",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Account index out of bounds."
+    },
+    {
+      "id": "truncated",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Truncated serialized instruction data."
+    },
+    {
+      "id": "trailing",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Unexpected trailing bytes."
+    },
+    {
+      "id": "v0-unsupported",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Versioned transaction outside initial benchmark scope."
+    },
+    {
+      "id": "nonzero-signature",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Signed or nonzero-signature wire is explicitly outside scope."
+    },
+    {
+      "id": "noncanonical-prefix",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Noncanonical length prefix must not be accepted."
+    },
+    {
+      "id": "duplicate-key",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Duplicate account key is unsupported."
+    },
+    {
+      "id": "header-mismatch",
+      "category": "format",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true,
+      "unsafe_accept": false,
+      "reason": "Required signer count does not match signature slots."
+    }
+  ]
+}
