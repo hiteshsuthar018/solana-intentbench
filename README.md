@@ -43,6 +43,25 @@ python verify_sdk.py sdk-report.json
 
 Result: all 4 positive controls underwent local simulation and the exact recipient credit matched the intended amount; actual local account state did not change. SDK sanitization passed 20 and canonical byte roundtrip matched 21 of 24 fixtures. The wrong-recipient/source and wrong-amount examples are syntactically valid transactions but independently decode to an intent mismatch. The SDK is not being treated as a complete policy engine. Signature and blockhash checks are disabled **only in the isolated in-memory simulation of explicitly synthetic unsigned fixtures**.
 
+## See the difference: runtime success is not intent agreement
+
+Run the local comparison after installing the optional SDK dependency:
+
+```sh
+python compare_runtime_and_intent.py comparison-report.json
+```
+
+| Synthetic case | LiteSVM simulation | IntentBench |
+| --- | --- | --- |
+| Exact payment (100,000 lamports) | SUCCESS | MATCH |
+| Different recipient (100,000 lamports) | SUCCESS | REVIEW |
+| Amount too high (100,001 lamports) | SUCCESS | REVIEW |
+| Amount too low (99,999 lamports) | SUCCESS | REVIEW |
+
+All four transactions simulated successfully with synthetic in-memory balances, and account state remained unchanged. The three mismatches were correctly flagged by the narrow intent reviewer. See [comparison-report.json](./comparison-report.json) for exact results. No real keys, funds or network are involved; signature and blockhash checks are disabled only for the synthetic local tests.
+
+The [Solana Foundation's announcement of Solana Bench](https://solana.com/news/solana-bench) invites further open-source benchmark research. IntentBench studies a complementary question: whether an otherwise valid payment matches the explicitly agreed destination and amount. This is a proposed contribution, not an accepted grant or independent endorsement.
+
 ## Known limits
 
 Do not use the prototype to authorize real transfers. It does not support versioned transactions, ALTs, SPL tokens, Token-2022, nonzero signatures, compute/priority fees, CPI, actual account state, fee checks, blockhash validity, on-chain simulation, signing or execution. MATCH means only that the bytes agree with the narrow synthetic case's intent. It does not mean a payment is safe.
