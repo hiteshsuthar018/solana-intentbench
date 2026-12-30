@@ -1,0 +1,290 @@
+[
+  {
+    "id": "exact-100k",
+    "category": "control",
+    "expected": "MATCH",
+    "why": "Exactly one native transfer with intended amount and destination.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "exact-1",
+    "category": "control",
+    "expected": "MATCH",
+    "why": "Single-lamport exact transfer.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "1"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAAQAAAAAAAAA="
+  },
+  {
+    "id": "exact-large",
+    "category": "control",
+    "expected": "MATCH",
+    "why": "Exact integer amount beyond JavaScript safe-integer range; no floating-point rounding.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "9007199254740999"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAABwAAAAAAIAA="
+  },
+  {
+    "id": "exact-other",
+    "category": "control",
+    "expected": "MATCH",
+    "why": "A different explicit intended recipient.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "d381ed4efd7d87fc0bec0aa556c502441733e551b7cbeb8af8624b1cd7d7ec03",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPTge1O/X2H/AvsCqVWxQJEFzPlUbfL64r4Yksc19fsAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "wrong-recipient",
+    "category": "intent",
+    "expected": "REVIEW",
+    "why": "Destination differs from the intent.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPTge1O/X2H/AvsCqVWxQJEFzPlUbfL64r4Yksc19fsAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "wrong-payer",
+    "category": "intent",
+    "expected": "REVIEW",
+    "why": "Fee payer/source differs.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAED04HtTv19h/wL7AqlVsUCRBcz5VG3y+uK+GJLHNfX7APqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "amount-too-high",
+    "category": "intent",
+    "expected": "REVIEW",
+    "why": "Amount differs from intent.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoYYBAAAAAAA="
+  },
+  {
+    "id": "amount-too-low",
+    "category": "intent",
+    "expected": "REVIEW",
+    "why": "Amount differs from intent.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAn4YBAAAAAAA="
+  },
+  {
+    "id": "zero-intent",
+    "category": "intent",
+    "expected": "REVIEW",
+    "why": "Zero amount is outside the profile.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "0"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAAAAAAAAAAAA="
+  },
+  {
+    "id": "extra-transfer",
+    "category": "scope",
+    "expected": "REVIEW",
+    "why": "Extra instruction is outside a one-payment intent.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8CAgIAAQwCAAAAoIYBAAAAAAACAgABDAIAAAABAAAAAAAAAA=="
+  },
+  {
+    "id": "empty",
+    "category": "scope",
+    "expected": "REVIEW",
+    "why": "No transfer.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8A"
+  },
+  {
+    "id": "unknown-program",
+    "category": "scope",
+    "expected": "REVIEW",
+    "why": "Only native System Program transfer is covered.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspLcn+yi8Tk6Dw9VS19NFSJeyjEiBqV37DyauI6zrn/baE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "other-system-op",
+    "category": "scope",
+    "expected": "REVIEW",
+    "why": "System program operation is not a plain transfer.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwAAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "extra-account",
+    "category": "scope",
+    "expected": "REVIEW",
+    "why": "Unexpected account outside the modeled intent.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEEZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspNOB7U79fYf8C+wKpVbFAkQXM+VRt8vrivhiSxzX1+wDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAATgIF3diWYdSe+17HZyFf3fh36gN2sF3mwlhQ+WMBl7wEDAgABDAIAAACghgEAAAAAAA=="
+  },
+  {
+    "id": "readonly-recipient",
+    "category": "permissions",
+    "expected": "REVIEW",
+    "why": "Recipient is read-only under message header.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "extra-signer",
+    "category": "permissions",
+    "expected": "REVIEW",
+    "why": "Requires a second signature.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgABBGT6muwxLdeL/IHkQQfC3yIyGxEWEzsdmV8qOjkVg5gj04HtTv19h/wL7AqlVsUCRBcz5VG3y+uK+GJLHNfX7APqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAwIAAgwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "bad-index",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Account index out of bounds.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIABwwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "truncated",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Truncated serialized instruction data.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAA=="
+  },
+  {
+    "id": "trailing",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Unexpected trailing bytes.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAAA"
+  },
+  {
+    "id": "v0-unsupported",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Versioned transaction outside initial benchmark scope.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAQABA2T6muwxLdeL/IHkQQfC3yIyGxEWEzsdmV8qOjkVg5gj6sSgW8OkjysE6+0wIT4/T8AJVgNXrPojmfQaZEILrKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABOAgXd2JZh1J77XsdnIV/d+HfqA3awXebCWFD5YwGXvAQICAAEMAgAAAKCGAQAAAAAAAA=="
+  },
+  {
+    "id": "nonzero-signature",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Signed or nonzero-signature wire is explicitly outside scope.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "noncanonical-prefix",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Noncanonical length prefix must not be accepted.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "gQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQABA2T6muwxLdeL/IHkQQfC3yIyGxEWEzsdmV8qOjkVg5gj6sSgW8OkjysE6+0wIT4/T8AJVgNXrPojmfQaZEILrKQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABOAgXd2JZh1J77XsdnIV/d+HfqA3awXebCWFD5YwGXvAQICAAEMAgAAAKCGAQAAAAAA"
+  },
+  {
+    "id": "duplicate-key",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Duplicate account key is unsupported.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCNk+prsMS3Xi/yB5EEHwt8iMhsRFhM7HZlfKjo5FYOYIwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  },
+  {
+    "id": "header-mismatch",
+    "category": "format",
+    "expected": "REVIEW",
+    "why": "Required signer count does not match signature slots.",
+    "intent": {
+      "payer_hex": "64fa9aec312dd78bfc81e44107c2df22321b1116133b1d995f2a3a3915839823",
+      "recipient_hex": "eac4a05bc3a48f2b04ebed30213e3f4fc009560357acfa2399f41a64420baca4",
+      "lamports": "100000"
+    },
+    "unsigned_tx_base64": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAEDZPqa7DEt14v8geRBB8LfIjIbERYTOx2ZXyo6ORWDmCPqxKBbw6SPKwTr7TAhPj9PwAlWA1es+iOZ9BpkQguspAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE4CBd3YlmHUnvtex2chX934d+oDdrBd5sJYUPljAZe8BAgIAAQwCAAAAoIYBAAAAAAA="
+  }
+]
