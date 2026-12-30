@@ -1,0 +1,273 @@
+{
+  "solders_version": "0.27.1",
+  "cases": [
+    {
+      "id": "exact-100k",
+      "expected_intent": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": {
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true,
+        "signatures_and_blockhash_checks_disabled_for_synthetic_local_test": true
+      }
+    },
+    {
+      "id": "exact-1",
+      "expected_intent": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": {
+        "receiver_delta_lamports": "1",
+        "payer_delta_lamports": "5001",
+        "state_unchanged": true,
+        "signatures_and_blockhash_checks_disabled_for_synthetic_local_test": true
+      }
+    },
+    {
+      "id": "exact-large",
+      "expected_intent": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": {
+        "receiver_delta_lamports": "9007199254740999",
+        "payer_delta_lamports": "9007199254745999",
+        "state_unchanged": true,
+        "signatures_and_blockhash_checks_disabled_for_synthetic_local_test": true
+      }
+    },
+    {
+      "id": "exact-other",
+      "expected_intent": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": {
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true,
+        "signatures_and_blockhash_checks_disabled_for_synthetic_local_test": true
+      }
+    },
+    {
+      "id": "wrong-recipient",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": false,
+      "local_simulation": null
+    },
+    {
+      "id": "wrong-payer",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": false,
+      "local_simulation": null
+    },
+    {
+      "id": "amount-too-high",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": false,
+      "local_simulation": null
+    },
+    {
+      "id": "amount-too-low",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": false,
+      "local_simulation": null
+    },
+    {
+      "id": "zero-intent",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": null
+    },
+    {
+      "id": "extra-transfer",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": null,
+      "local_simulation": null
+    },
+    {
+      "id": "empty",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": null,
+      "local_simulation": null
+    },
+    {
+      "id": "unknown-program",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": null,
+      "local_simulation": null
+    },
+    {
+      "id": "other-system-op",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": null,
+      "local_simulation": null,
+      "sdk_or_simulation_error": "BincodeError: io error: unexpected end of file"
+    },
+    {
+      "id": "extra-account",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": null
+    },
+    {
+      "id": "readonly-recipient",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": null
+    },
+    {
+      "id": "extra-signer",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": null
+    },
+    {
+      "id": "bad-index",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": false,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": null,
+      "local_simulation": null,
+      "sdk_or_simulation_error": "SanitizeError: index out of bounds"
+    },
+    {
+      "id": "truncated",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": false,
+      "sdk_sanitized": false,
+      "canonical_roundtrip": false,
+      "sdk_intent_agreement": null,
+      "local_simulation": null,
+      "sdk_or_simulation_error": "ValueError: io error: unexpected end of file"
+    },
+    {
+      "id": "trailing",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": false,
+      "sdk_intent_agreement": true,
+      "local_simulation": null
+    },
+    {
+      "id": "v0-unsupported",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": null,
+      "local_simulation": null
+    },
+    {
+      "id": "nonzero-signature",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": true,
+      "local_simulation": null
+    },
+    {
+      "id": "noncanonical-prefix",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": false,
+      "sdk_sanitized": false,
+      "canonical_roundtrip": false,
+      "sdk_intent_agreement": null,
+      "local_simulation": null,
+      "sdk_or_simulation_error": "ValueError: invalid value: alias encoding, expected strict form encoding"
+    },
+    {
+      "id": "duplicate-key",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": false,
+      "local_simulation": null
+    },
+    {
+      "id": "header-mismatch",
+      "expected_intent": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": false,
+      "canonical_roundtrip": true,
+      "sdk_intent_agreement": null,
+      "local_simulation": null,
+      "sdk_or_simulation_error": "SanitizeError: index out of bounds"
+    }
+  ],
+  "controls_simulated": 4,
+  "sdk_sanitized": 20,
+  "canonical_roundtrips": 21
+}
