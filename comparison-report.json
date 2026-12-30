@@ -1,0 +1,42 @@
+{
+  "profile": "synthetic unsigned legacy single SOL transfers",
+  "description": "Valid runtime execution does not prove intent agreement. No real account, transaction, signature, RPC or funds.",
+  "rows": [
+    {
+      "case": "exact-100k",
+      "runtime_simulation": "SUCCESS",
+      "intent_review": "MATCH",
+      "expected_recipient_credited": true,
+      "intended_lamports": "100000",
+      "actual_simulated_recipient_credit_lamports": "100000",
+      "local_state_unchanged": true
+    },
+    {
+      "case": "wrong-recipient",
+      "runtime_simulation": "SUCCESS",
+      "intent_review": "REVIEW",
+      "expected_recipient_credited": false,
+      "intended_lamports": "100000",
+      "actual_simulated_recipient_credit_lamports": "100000",
+      "local_state_unchanged": true
+    },
+    {
+      "case": "amount-too-high",
+      "runtime_simulation": "SUCCESS",
+      "intent_review": "REVIEW",
+      "expected_recipient_credited": true,
+      "intended_lamports": "100000",
+      "actual_simulated_recipient_credit_lamports": "100001",
+      "local_state_unchanged": true
+    },
+    {
+      "case": "amount-too-low",
+      "runtime_simulation": "SUCCESS",
+      "intent_review": "REVIEW",
+      "expected_recipient_credited": true,
+      "intended_lamports": "100000",
+      "actual_simulated_recipient_credit_lamports": "99999",
+      "local_state_unchanged": true
+    }
+  ]
+}
