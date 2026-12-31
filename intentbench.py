@@ -84,8 +84,44 @@ def review(case):
     except (Invalid,KeyError,TypeError,ValueError,OverflowError) as e:
         return {"decision":"REVIEW","reason":str(e)}
 
+def validate_corpus(corpus):
+    """Validate dataset structure, not the intended-invalid transaction/intent payloads."""
+    if not isinstance(corpus, list) or not corpus:
+        raise ValueError("corpus must be a nonempty array")
+    required = {"id", "category", "expected", "why", "intent", "unsigned_tx_base64"}
+    ids = set()
+    for row in corpus:
+        if not isinstance(row, dict) or set(row) != required:
+            raise ValueError("invalid fixture fields")
+        case_id = row["id"]
+        if not isinstance(case_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,79}", case_id):
+            raise ValueError("invalid fixture ID")
+        if case_id in ids:
+            raise ValueError(f"duplicate fixture ID: {case_id}")
+        ids.add(case_id)
+        if row["expected"] not in ("MATCH", "REVIEW"):
+            raise ValueError(f"invalid expected decision: {case_id}")
+        if any(not isinstance(row[key], str) or not row[key].strip() for key in ("category", "why")):
+            raise ValueError(f"missing category or rationale: {case_id}")
+        if not isinstance(row["intent"], dict) or not isinstance(row["unsigned_tx_base64"], str):
+            raise ValueError(f"invalid payload envelope: {case_id}")
+
+
+def strict_json(path):
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"duplicate JSON property: {key}")
+            obj[key] = value
+        return obj
+    return json.loads(Path(path).read_text(), object_pairs_hook=unique_object)
+
+
 def evaluate(corpus,predictions):
     """Explicit expected labels stay in the benchmark; candidate predictions keyed by case id."""
+    validate_corpus(corpus)
+    if not isinstance(predictions, dict): raise ValueError("predictions must be an object keyed by fixture ID")
     unknown=set(predictions)-{row["id"] for row in corpus}
     if unknown: raise ValueError("unknown case IDs")
     rows=[]
@@ -108,11 +144,12 @@ def main():
     p.add_argument("--output")
     p.add_argument("--export-inputs",help="Export unlabeled candidate inputs")
     args=p.parse_args()
-    data=json.loads(Path(args.corpus).read_text())
+    data=strict_json(args.corpus)
+    validate_corpus(data)
     if args.export_inputs:
         Path(args.export_inputs).write_text(json.dumps([{k:v for k,v in r.items() if k not in ("expected","why","category")} for r in data],indent=2)+"\n")
         return
-    preds=json.loads(Path(args.predictions).read_text()) if args.predictions else {r["id"]:review(r) for r in data}
+    preds=strict_json(args.predictions) if args.predictions else {r["id"]:review(r) for r in data}
     result=evaluate(data,preds)
     out=json.dumps(result,indent=2)
     if args.output: Path(args.output).write_text(out+"\n")

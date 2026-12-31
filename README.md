@@ -32,6 +32,10 @@ python intentbench.py --predictions candidate.json --output report.json
 
 Exit status is nonzero if labels don't match. Report tracks false accepts, missed controls and missing responses. The reference parser uses base64 wire bytes, canonical compact lengths, header account permissions, program ID, instruction data and integer lamports. The sample public keys and blockhashes are generated from fixed fictional labels and are **not live accounts or usable recent blockhashes**. No connection or transaction broadcast is implemented.
 
+## Versioned fixture contract and continuous integration
+
+The v0.1.1 [fixture envelope schema](fixtures/schema.json) and runner reject empty corpora, duplicate case IDs, malformed dataset metadata and duplicate JSON properties. This preserves deliberately invalid transaction payloads as benchmark cases, while preventing malformed benchmark inputs from silently passing. The 24 published cases and labels are unchanged. CI regenerates the corpus, checks the exported inputs and baseline report byte-for-byte, and runs the independent local SDK/VM tests. No wallets or RPC services are used.
+
 ## SDK and in-memory VM validation
 
 Optional verification uses the Rust-backed Python SDK [Solders](https://kevinheavey.github.io/solders/) pinned to version 0.27.1.
@@ -76,4 +80,4 @@ The self-authored fixture labels are not an independent security audit. A separa
 
 Technical sources: [Solana transaction structure](https://solana.com/developers/docs/core/transactions/transaction-structure), [instruction structure](https://solana.com/developers/docs/core/instructions/instruction-structure), [LiteSVM](https://solana.com/developers/docs/tools/litesvm), [Solana's agent developer guide](https://solana.com/developers/docs/tools/ai).
 
-AI-assisted open-source exploratory prototype maintained by Hitesh Suthar. Not independently audited, submitted for a grant, or funded. MIT license.
+AI-assisted open-source exploratory prototype maintained by Hitesh Suthar. Not independently audited or funded. MIT license.
