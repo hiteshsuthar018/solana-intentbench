@@ -31,3 +31,13 @@ jobs:
           python verify_sdk.py /tmp/intentbench-sdk.json
           python compare_runtime_and_intent.py /tmp/intentbench-comparison.json
           cmp /tmp/intentbench-comparison.json comparison-report.json
+      - name: Reproduce separate synthetic v0 ALT benchmark
+        run: |
+          python build_v0_fixtures.py
+          python v0_lookup_bench.py --export-inputs /tmp/intentbench-v0-inputs.json
+          python v0_lookup_bench.py --output /tmp/intentbench-v0-report.json
+          python verify_v0_sdk.py /tmp/intentbench-v0-sdk.json
+          cmp /tmp/intentbench-v0-inputs.json fixtures/v0/inputs.json
+          cmp /tmp/intentbench-v0-report.json fixtures/v0/report.json
+          cmp /tmp/intentbench-v0-sdk.json fixtures/v0/sdk-report.json
+          git diff --exit-code -- fixtures/v0/corpus.json

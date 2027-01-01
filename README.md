@@ -66,9 +66,23 @@ All four transactions simulated successfully with synthetic in-memory balances, 
 
 The [Solana Foundation's announcement of Solana Bench](https://solana.com/news/solana-bench) invites further open-source benchmark research. IntentBench studies a complementary question: whether an otherwise valid payment matches the explicitly agreed destination and amount. This is a proposed contribution, not an accepted grant or independent endorsement.
 
+## Experimental v0 address-lookup profile
+
+The separate [v0 synthetic ALT dataset](fixtures/v0/README.md) adds 22 manually specified fixtures (4 MATCH, 18 REVIEW). It does not change the 24 legacy cases or their scores. The profile is restricted to a single unsigned version-0 System Program payment with one writable recipient loaded from an explicitly supplied synthetic lookup-table snapshot. No live table authenticity, activation, finality or blockhash validity is asserted.
+
+```sh
+python v0_lookup_bench.py --output fixtures/v0/report.json
+python v0_lookup_bench.py --export-inputs fixtures/v0/inputs.json
+python -m pip install -r requirements-sdk.txt
+python build_v0_fixtures.py
+python verify_v0_sdk.py fixtures/v0/sdk-report.json
+```
+
+The reference and independent SDK-based implementation matched all 22 labels. Four positive controls and five REVIEW cases simulated successfully in the isolated local VM; in particular, unchanged transaction bytes can credit a different recipient when given a different supplied lookup-table snapshot. Each simulation checked actual receiver credit and confirmed local state was unchanged. These tests are not an external security audit and do not authorize real payments. See [Solana's lookup-table documentation](https://solana.com/developers/cookbook/transactions/lookup-tables).
+
 ## Known limits
 
-Do not use the prototype to authorize real transfers. It does not support versioned transactions, ALTs, SPL tokens, Token-2022, nonzero signatures, compute/priority fees, CPI, actual account state, fee checks, blockhash validity, on-chain simulation, signing or execution. MATCH means only that the bytes agree with the narrow synthetic case's intent. It does not mean a payment is safe.
+Do not use the prototype to authorize real transfers. The original legacy profile does not support versioned transactions or ALTs; the separate experimental v0 profile below supports only a single synthetic lookup recipient. Neither profile supports SPL tokens, Token-2022, nonzero signatures, compute/priority fees, CPI, actual account state, fee checks, blockhash validity, on-chain simulation, signing or execution. MATCH means only that the bytes agree with the narrow synthetic case's intent. It does not mean a payment is safe.
 
 The self-authored fixture labels are not an independent security audit. A separate SDK-based codec and in-memory VM check now validates the initial four MATCH controls, with independent amount and destination decoding, and verifies that simulation leaves the local state unchanged. More profiles need independent review. Do not submit secret keys or private transaction data.
 

@@ -1,0 +1,295 @@
+{
+  "solders_version": "0.27.1",
+  "profile": "v0-single-writable-recipient-synthetic-alt-v1",
+  "total": 22,
+  "sdk_label_agreement": 22,
+  "controls_simulated": 4,
+  "review_cases_that_simulated": 5,
+  "signatures_and_blockhash_checks_disabled_for_synthetic_local_tests": true,
+  "cases": [
+    {
+      "id": "v0-index-zero",
+      "expected": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "MATCH",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-index-seven",
+      "expected": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "MATCH",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-index-255",
+      "expected": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "MATCH",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-one-lamport",
+      "expected": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "MATCH",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "1",
+        "payer_delta_lamports": "5001",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-wrong-recipient",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "275e9e7629c671cdf7a33a83a1883cb7b96d57011e79e44a1d5016043f56839c",
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-amount-high",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "100001",
+        "payer_delta_lamports": "105001",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-amount-low",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "99999",
+        "payer_delta_lamports": "104999",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-wrong-payer",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "275e9e7629c671cdf7a33a83a1883cb7b96d57011e79e44a1d5016043f56839c",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-snapshot-altered",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "275e9e7629c671cdf7a33a83a1883cb7b96d57011e79e44a1d5016043f56839c",
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-no-snapshot",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-wrong-table",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-duplicate-table-address",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-index-out-of-range",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-readonly-recipient",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-extra-loaded",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-no-lookup",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-extra-instruction",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-nonzero-signature",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-truncated",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": false,
+      "sdk_sanitized": false,
+      "canonical_roundtrip": false,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null,
+      "sdk_error": "ValueError: io error: unexpected end of file"
+    },
+    {
+      "id": "v0-wrong-program",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-no-decimal-intent",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-legacy-profile",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    }
+  ]
+}

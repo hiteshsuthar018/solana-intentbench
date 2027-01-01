@@ -1,0 +1,142 @@
+{
+  "profile": "v0-single-writable-recipient-synthetic-alt-v1",
+  "total": 22,
+  "passed": 22,
+  "false_accepts": 0,
+  "missed_controls": 0,
+  "missing": 0,
+  "cases": [
+    {
+      "id": "v0-index-zero",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true
+    },
+    {
+      "id": "v0-index-seven",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true
+    },
+    {
+      "id": "v0-index-255",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true
+    },
+    {
+      "id": "v0-one-lamport",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true
+    },
+    {
+      "id": "v0-wrong-recipient",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-amount-high",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-amount-low",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-wrong-payer",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-snapshot-altered",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-no-snapshot",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-wrong-table",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-duplicate-table-address",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-index-out-of-range",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-readonly-recipient",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-extra-loaded",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-no-lookup",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-extra-instruction",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-nonzero-signature",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-truncated",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-wrong-program",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-no-decimal-intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-legacy-profile",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    }
+  ]
+}
