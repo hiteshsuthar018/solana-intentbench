@@ -68,7 +68,7 @@ The [Solana Foundation's announcement of Solana Bench](https://solana.com/news/s
 
 ## Experimental v0 address-lookup profile
 
-The separate [v0 synthetic ALT dataset](fixtures/v0/README.md) adds 22 manually specified fixtures (4 MATCH, 18 REVIEW). It does not change the 24 legacy cases or their scores. The profile is restricted to a single unsigned version-0 System Program payment with one writable recipient loaded from an explicitly supplied synthetic lookup-table snapshot. No live table authenticity, activation, finality or blockhash validity is asserted.
+The separate [v0 synthetic ALT dataset](fixtures/v0/README.md) adds 34 manually specified fixtures (7 MATCH, 27 REVIEW). It does not change the 24 legacy cases or their scores. The profile is restricted to a single unsigned version-0 System Program payment with one writable recipient loaded from an explicitly supplied synthetic lookup-table snapshot. No live table authenticity, activation, finality or blockhash validity is asserted.
 
 ```sh
 python v0_lookup_bench.py --output fixtures/v0/report.json
@@ -78,7 +78,7 @@ python build_v0_fixtures.py
 python verify_v0_sdk.py fixtures/v0/sdk-report.json
 ```
 
-The reference and independent SDK-based implementation matched all 22 labels. Four positive controls and five REVIEW cases simulated successfully in the isolated local VM; in particular, unchanged transaction bytes can credit a different recipient when given a different supplied lookup-table snapshot. Each simulation checked actual receiver credit and confirmed local state was unchanged. These tests are not an external security audit and do not authorize real payments. See [Solana's lookup-table documentation](https://solana.com/developers/cookbook/transactions/lookup-tables).
+The reference and independent SDK-based implementation matched all 34 labels, for 58 fixtures across both profiles. Six positive controls and five REVIEW cases simulated successfully in the isolated local VM; in particular, unchanged transaction bytes can credit a different recipient when given a different supplied lookup-table snapshot. Each simulation checked actual receiver credit and confirmed local state was unchanged. The uint64-maximum case is byte-level intent agreement only, not a simulated or funded transfer. Additional cases cover index 128, distinct counterparties, noncanonical key/amount strings, payer aliases, reversed instruction account order, trailing bytes and extra lookups. These tests are not an external security audit and do not authorize real payments. See [Solana's lookup-table documentation](https://solana.com/developers/cookbook/transactions/lookup-tables).
 
 ## Known limits
 

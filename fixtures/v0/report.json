@@ -1,7 +1,7 @@
 {
   "profile": "v0-single-writable-recipient-synthetic-alt-v1",
-  "total": 22,
-  "passed": 22,
+  "total": 34,
+  "passed": 34,
   "false_accepts": 0,
   "missed_controls": 0,
   "missing": 0,
@@ -134,6 +134,78 @@
     },
     {
       "id": "v0-legacy-profile",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-index-128",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true
+    },
+    {
+      "id": "v0-independent-parties",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true
+    },
+    {
+      "id": "v0-u64-max-agreement",
+      "expected": "MATCH",
+      "actual": "MATCH",
+      "pass": true
+    },
+    {
+      "id": "v0-zero-amount",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-u64-overflow-intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-leading-zero-intent",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-uppercase-intent-key",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-uppercase-snapshot-key",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-loaded-payer-alias",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-reversed-ix-accounts",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-trailing-bytes",
+      "expected": "REVIEW",
+      "actual": "REVIEW",
+      "pass": true
+    },
+    {
+      "id": "v0-second-lookup",
       "expected": "REVIEW",
       "actual": "REVIEW",
       "pass": true

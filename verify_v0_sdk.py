@@ -23,19 +23,32 @@ from v0_lookup_bench import review
 ROOT = Path(__file__).parent
 SIMULATE = {
     "v0-index-zero", "v0-index-seven", "v0-index-255", "v0-one-lamport",
-    "v0-wrong-recipient", "v0-amount-high", "v0-amount-low", "v0-wrong-payer", "v0-snapshot-altered"
+    "v0-wrong-recipient", "v0-amount-high", "v0-amount-low", "v0-wrong-payer", "v0-snapshot-altered",
+    "v0-index-128", "v0-independent-parties"
 }
+
+
+def canonical_pubkey(value):
+    # Parse independently through the SDK and compare its byte encoding back
+    # to the original string. This enforces canonical text without the
+    # reference reviewer's regex or byte parser.
+    if not isinstance(value,str):
+        raise ValueError("key must be text")
+    pubkey=Pubkey.from_bytes(bytes.fromhex(value))
+    if bytes(pubkey).hex()!=value:
+        raise ValueError("noncanonical key")
+    return pubkey
 
 
 def snapshot_addresses(snapshot, lookup):
     if not isinstance(snapshot, dict) or set(snapshot) != {"table_hex","addresses_hex"}:
         return None
     try:
-        expected_table = Pubkey.from_bytes(bytes.fromhex(snapshot["table_hex"]))
+        expected_table = canonical_pubkey(snapshot["table_hex"])
         entries = snapshot["addresses_hex"]
         if not isinstance(entries, list) or not (1 <= len(entries) <= 256):
             return None
-        addresses = [Pubkey.from_bytes(bytes.fromhex(entry)) for entry in entries]
+        addresses = [canonical_pubkey(entry) for entry in entries]
         if expected_table != lookup.account_key or len(set(addresses)) != len(addresses):
             return None
         return addresses
@@ -82,8 +95,8 @@ def intent_agrees(row, decoded):
         intent=row["intent"]
         if set(intent)!={"payer_hex","recipient_hex","lamports"}:
             return False
-        payer=Pubkey.from_bytes(bytes.fromhex(intent["payer_hex"]))
-        recipient=Pubkey.from_bytes(bytes.fromhex(intent["recipient_hex"]))
+        payer=canonical_pubkey(intent["payer_hex"])
+        recipient=canonical_pubkey(intent["recipient_hex"])
         amount=int(intent["lamports"])
         if not isinstance(intent["lamports"],str) or str(amount)!=intent["lamports"] or not 0<amount<=2**64-1:
             return False

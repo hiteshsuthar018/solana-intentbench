@@ -64,6 +64,38 @@ def build():
     add("v0-wrong-program","REVIEW","Instruction program is not System Program.",encoded=wire(changed(msg,keys=[P,pub("other-program")])))
     add("v0-no-decimal-intent","REVIEW","Intent amounts must be integer lamport strings.",override={"lamports":"100000.0"})
     add("v0-legacy-profile","REVIEW","Legacy transfer is outside this separate v0 lookup profile.",encoded=wire(Message.new_with_blockhash([transfer_ix(P,R,N)],P,BLOCK)))
+    # Additional boundary, canonical encoding, and authorization-mismatch controls.
+    a=[pub(f"index128-{i}") for i in range(128)]+[R]
+    add("v0-index-128","MATCH","High-bit unsigned lookup index 128 resolves inside supplied snapshot.",
+        encoded=wire(compile_msg(P,R,N,a)),table_snapshot=snapshot(a))
+    p2,r2=pub("alternate-payer"),pub("alternate-recipient")
+    a=[F,r2]
+    add("v0-independent-parties","MATCH","Different synthetic payer and recipient agree with different explicit intent.",
+        encoded=wire(compile_msg(p2,r2,321,a)),table_snapshot=snapshot(a),
+        override={"payer_hex":hx(p2),"recipient_hex":hx(r2),"lamports":"321"})
+    add("v0-u64-max-agreement","MATCH","Maximum unsigned 64-bit value agrees as bytes only; not simulated or funded.",
+        encoded=wire(compile_msg(P,R,2**64-1,addresses)),override={"lamports":str(2**64-1)})
+    add("v0-zero-amount","REVIEW","Zero payment is outside the positive-value contract even when wire and intent agree.",
+        encoded=wire(compile_msg(P,R,0,addresses)),override={"lamports":"0"})
+    add("v0-u64-overflow-intent","REVIEW","Intent exceeds the unsigned 64-bit wire amount boundary.",
+        override={"lamports":str(2**64)})
+    add("v0-leading-zero-intent","REVIEW","Numerically equal but noncanonical decimal representation.",
+        override={"lamports":"0"+str(N)})
+    add("v0-uppercase-intent-key","REVIEW","The profile requires canonical lowercase hexadecimal keys.",
+        override={"recipient_hex":hx(R).upper()})
+    upper_snapshot=snapshot(addresses)
+    upper_snapshot["addresses_hex"][0]=upper_snapshot["addresses_hex"][0].upper()
+    add("v0-uppercase-snapshot-key","REVIEW","Noncanonical snapshot address spelling is not silently normalized.",
+        table_snapshot=upper_snapshot)
+    add("v0-loaded-payer-alias","REVIEW","The lookup snapshot aliases the loaded recipient to the static payer.",
+        table_snapshot=snapshot([P,F,pub("spare")]))
+    reversed_ix=CompiledInstruction(1,bytes(msg.instructions[0].data),bytes([2,0]))
+    add("v0-reversed-ix-accounts","REVIEW","Compiled transfer swaps its source and destination account indices.",
+        encoded=wire(changed(msg,instructions=[reversed_ix])))
+    add("v0-trailing-bytes","REVIEW","Extra data after serialized lookup must not be ignored.",
+        encoded=base64.b64encode(base64.b64decode(normal)+b"\x00").decode())
+    add("v0-second-lookup","REVIEW","Second lookup is outside the single-table contract even with the same payment.",
+        encoded=wire(changed(msg,lookups=[msg.address_table_lookups[0],MessageAddressTableLookup(U,bytes([0]),b"")])))
     validate(rows)
     return rows
 

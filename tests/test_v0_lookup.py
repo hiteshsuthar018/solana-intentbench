@@ -15,8 +15,8 @@ class V0LookupTests(unittest.TestCase):
 
     def test_all_gold_labels(self):
         report=evaluate(self.corpus)
-        self.assertEqual(report["total"],22)
-        self.assertEqual(report["passed"],22)
+        self.assertEqual(report["total"],34)
+        self.assertEqual(report["passed"],34)
         self.assertEqual(report["false_accepts"],0)
         self.assertEqual(report["missed_controls"],0)
 
@@ -52,11 +52,21 @@ class V0LookupTests(unittest.TestCase):
         result=evaluate(self.corpus,{})
         self.assertEqual(result["missing"],len(self.corpus))
         self.assertEqual(result["passed"],0)
-        self.assertEqual(result["missed_controls"],4)
+        self.assertEqual(result["missed_controls"],7)
 
     def test_invalid_wire_cases(self):
         for case in ("v0-truncated","v0-nonzero-signature","v0-index-out-of-range","v0-wrong-program"):
             self.assertEqual(review(self.by_id[case])["decision"],"REVIEW")
+
+    def test_new_boundary_and_parties_controls(self):
+        for case in ("v0-index-128","v0-independent-parties","v0-u64-max-agreement"):
+            self.assertEqual(review(self.by_id[case])["decision"],"MATCH")
+
+    def test_canonical_encoding_and_account_order(self):
+        for case in ("v0-zero-amount","v0-u64-overflow-intent","v0-leading-zero-intent",
+                     "v0-uppercase-intent-key","v0-uppercase-snapshot-key","v0-loaded-payer-alias",
+                     "v0-reversed-ix-accounts","v0-trailing-bytes","v0-second-lookup"):
+            self.assertEqual(review(self.by_id[case])["decision"],"REVIEW",case)
 
     def test_invalid_envelope(self):
         for obj in ({"id":"test"},dict(self.corpus[0],expected="ACCEPT"),dict(self.corpus[0],why="")):

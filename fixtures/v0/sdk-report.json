@@ -1,9 +1,9 @@
 {
   "solders_version": "0.27.1",
   "profile": "v0-single-writable-recipient-synthetic-alt-v1",
-  "total": 22,
-  "sdk_label_agreement": 22,
-  "controls_simulated": 4,
+  "total": 34,
+  "sdk_label_agreement": 34,
+  "controls_simulated": 6,
   "review_cases_that_simulated": 5,
   "signatures_and_blockhash_checks_disabled_for_synthetic_local_tests": true,
   "cases": [
@@ -283,6 +283,140 @@
     },
     {
       "id": "v0-legacy-profile",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-index-128",
+      "expected": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "MATCH",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "74f55f85c6e664482271fecd111ed62452d615bafa4ca52db3b21b34bfa269de",
+        "actual_recipient_hex": "0299c6291d80d7db08a25280f7a7dc1077e17d62f155f34c28f80d9d6f86c00b",
+        "receiver_delta_lamports": "100000",
+        "payer_delta_lamports": "105000",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-independent-parties",
+      "expected": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "MATCH",
+      "local_simulation": {
+        "status": "SUCCESS",
+        "actual_payer_hex": "b1c22aa87a791773eafe990e90e9dac2c45d46130bd2be601315bee9f104cd96",
+        "actual_recipient_hex": "6c96892d58017389f27078931ba4b967e21a99c42f7fe3ecd01da5b01091b0a7",
+        "receiver_delta_lamports": "321",
+        "payer_delta_lamports": "5321",
+        "state_unchanged": true
+      }
+    },
+    {
+      "id": "v0-u64-max-agreement",
+      "expected": "MATCH",
+      "reference": "MATCH",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "MATCH",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-zero-amount",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-u64-overflow-intent",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-leading-zero-intent",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-uppercase-intent-key",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-uppercase-snapshot-key",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-loaded-payer-alias",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-reversed-ix-accounts",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": true,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-trailing-bytes",
+      "expected": "REVIEW",
+      "reference": "REVIEW",
+      "sdk_deserialized": true,
+      "sdk_sanitized": true,
+      "canonical_roundtrip": false,
+      "sdk_profile_decision": "REVIEW",
+      "local_simulation": null
+    },
+    {
+      "id": "v0-second-lookup",
       "expected": "REVIEW",
       "reference": "REVIEW",
       "sdk_deserialized": true,
